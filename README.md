@@ -48,28 +48,13 @@ A conventional deterministic contract could store a result supplied by an oracle
 The validator path evaluates the actual outcome, not only the leader's JSON format.
 
 ```mermaid
-sequenceDiagram
-    participant C as Contract
-    participant L as Leader
-    participant V as Validators
-    participant S as Evidence sources
-    participant M as Semantic model
-
-    C->>L: Start adjudication
-    L->>S: Fetch stored URLs
-    S-->>L: Source responses
-    L->>L: Build observations and bounded context
-    L->>M: Classify the obligation
-    M-->>L: One status
-
-    C->>V: Validate proposal
-    V->>S: Independently refetch stored URLs
-    S-->>V: Independent responses
-    V->>V: Build observations and context
-    V->>M: Independently classify the obligation
-    M-->>V: One status
-    V->>V: Compare status and observations
-    V-->>C: Agree or disagree
+flowchart LR
+    A[Leader fetches evidence] --> B[Leader derives status]
+    C[Validators refetch evidence] --> D[Validators derive status]
+    B --> E{Observations and status match?}
+    D --> E
+    E -->|Yes| F[Consensus accepts]
+    E -->|No| G[Validators disagree]
 ```
 
 For each participating execution:
