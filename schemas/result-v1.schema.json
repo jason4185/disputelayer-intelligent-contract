@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://disputelayer.dev/schemas/result-v1.schema.json",
+  "title": "DisputeLayer v1 final ruling",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dispute_id", "obligation_id", "status", "ruling", "finalized_at", "evidence_digest", "accepted_adjudication_digest", "source_observations", "result_digest"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "dispute_id": {"type": "string", "pattern": "^dispute-[0-9a-f]{64}$"},
+    "obligation_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+    "status": {"enum": ["SATISFIED", "BREACHED", "UNPROVEN"]},
+    "ruling": {"enum": ["CLAIMANT_WINS", "RESPONDENT_WINS", "NO_DECISION"]},
+    "finalized_at": {"type": "integer", "minimum": 0},
+    "evidence_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "accepted_adjudication_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_observations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_index", "url", "status_class", "available", "media_accepted", "redirect_blocked", "content_digest"],
+        "properties": {
+          "source_index": {"type": "integer", "minimum": 0},
+          "url": {"type": "string"},
+          "status_class": {"type": "string"},
+          "available": {"type": "boolean"},
+          "media_accepted": {"type": "boolean"},
+          "redirect_blocked": {"type": "boolean"},
+          "content_digest": {"type": "string", "pattern": "^[0-9a-f]{0,64}$"}
+        }
+      }
+    },
+    "result_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "oneOf": [
+    {"properties": {"status": {"const": "BREACHED"}, "ruling": {"const": "CLAIMANT_WINS"}}},
+    {"properties": {"status": {"const": "SATISFIED"}, "ruling": {"const": "RESPONDENT_WINS"}}},
+    {"properties": {"status": {"const": "UNPROVEN"}, "ruling": {"const": "NO_DECISION"}}}
+  ],
+  "examples": [{
+    "schema_version": "1.0",
+    "dispute_id": "dispute-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "obligation_id": "release",
+    "status": "BREACHED",
+    "ruling": "CLAIMANT_WINS",
+    "finalized_at": 1787001000,
+    "evidence_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "accepted_adjudication_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "source_observations": [{
+      "source_index": 0,
+      "url": "https://example.com/release.json",
+      "status_class": "OK",
+      "available": true,
+      "media_accepted": true,
+      "redirect_blocked": false,
+      "content_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }],
+    "result_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  }]
+}

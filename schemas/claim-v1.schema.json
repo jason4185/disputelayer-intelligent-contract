@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://disputelayer.dev/schemas/claim-v1.schema.json",
+  "title": "DisputeLayer v1 claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "agreement_id", "obligation_id", "statement"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "agreement_id": {"type": "string", "pattern": "^agreement-[0-9a-f]{64}$"},
+    "obligation_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+    "statement": {"type": "string", "minLength": 1, "maxLength": 2000}
+  },
+  "examples": [{
+    "schema_version": "1.0",
+    "agreement_id": "agreement-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "obligation_id": "release",
+    "statement": "Party B failed to publish release v2.0 before the agreed timestamp."
+  }]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://disputelayer.dev/schemas/evidence-v1.schema.json",
+  "title": "DisputeLayer v1 evidence package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dispute_id", "statement", "source_urls"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "dispute_id": {"type": "string", "pattern": "^dispute-[0-9a-f]{64}$"},
+    "statement": {"type": "string", "minLength": 1, "maxLength": 1200},
+    "source_urls": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "string", "maxLength": 2048}}
+  },
+  "examples": [{
+    "schema_version": "1.0",
+    "dispute_id": "dispute-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "statement": "This release record contains the publication timestamp.",
+    "source_urls": ["https://example.com/release.json"]
+  }]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://disputelayer.dev/schemas/status-v1.schema.json",
+  "title": "DisputeLayer v1 semantic status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {"status": {"enum": ["SATISFIED", "BREACHED", "UNPROVEN"]}},
+  "examples": [
+    {"status": "SATISFIED"},
+    {"status": "BREACHED"},
+    {"status": "UNPROVEN"}
+  ]
+}
